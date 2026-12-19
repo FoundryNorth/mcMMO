@@ -1,3 +1,18 @@
+# FoundryNorth mcMMO
+
+This fork adds an offline account recovery command to mcMMO. The maintained branch is `master` on FoundryNorth/mcMMO.
+Use the [latest FoundryNorth release](https://github.com/FoundryNorth/mcMMO/releases/latest) and verify its SHA-256 before staging the JAR for a normal restart. Hot reloads are unsupported.
+
+## Exchanging skill progress
+
+Operators and users with `mcmmo.commands.mmoswap` can run `/mmoswap OldAccount NewAccount confirm`. Names and UUIDs are accepted. Back up the player data first. Keep both players offline until the command finishes and wait for pending saves to complete.
+
+This exchanges both saved profiles’ skill levels and fractional XP. Each account keeps its identity, HUD preferences and cooldowns. If the second save fails, the command tries to restore the first profile. Check both profiles and the console before retrying after any error.
+
+## Maintaining the fork
+
+Merge updates from mcMMO-Dev/mcMMO into the maintained branch. Preserve the swap command, registration, permission, messages and tests. Run `mvn -B verify` and check the packaged JAR before cutting a release. The workflow also runs the SQL suites.
+
 # mcMMO
 The #1 RPG Mod for Minecraft
 

@@ -1,3 +1,7 @@
+Version 2.3.003-Foundry.1 (2026-12-19)
+    Added /mmoswap to exchange skill levels and XP between two offline players
+    Added tests for account identity, confirmation, progress and recovery after save failures
+
 Version 2.3.003
     Added compatibility for new blocks, items, and mobs from Minecraft 26.4 (Deep Freeze) to mcMMO
     Added the Potion of Freezing from Minecraft 26.4 to Alchemy, including its splash, lingering, and extended variants (See notes)

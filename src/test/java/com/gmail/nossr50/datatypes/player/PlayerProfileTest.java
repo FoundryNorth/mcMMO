@@ -50,6 +50,31 @@ class PlayerProfileTest extends MMOTestEnvironment {
         cleanUpStaticMocks();
     }
 
+    @Test
+    void swapSkillProgressShouldPreserveAccountIdentityAndFractionalXp() {
+        // Given - two distinct accounts with different skill progress
+        final PlayerProfile other = new PlayerProfile("Miner", UUID.randomUUID(), true, 0);
+        final UUID firstUuid = profile.getUniqueId();
+        final UUID secondUuid = other.getUniqueId();
+        profile.modifySkill(PrimarySkillType.MINING, 42);
+        profile.setSkillXpLevel(PrimarySkillType.MINING, 7.5F);
+        other.modifySkill(PrimarySkillType.MINING, 3);
+        other.setSkillXpLevel(PrimarySkillType.MINING, 1.25F);
+
+        // When - their progress is exchanged
+        profile.swapSkillProgressWith(other);
+
+        // Then - progress moves, while the account identifiers stay put
+        assertThat(profile.getSkillLevel(PrimarySkillType.MINING)).isEqualTo(3);
+        assertThat(profile.getSkillXpLevelRaw(PrimarySkillType.MINING)).isEqualTo(1.25F);
+        assertThat(other.getSkillLevel(PrimarySkillType.MINING)).isEqualTo(42);
+        assertThat(other.getSkillXpLevelRaw(PrimarySkillType.MINING)).isEqualTo(7.5F);
+        assertThat(profile.getUniqueId()).isEqualTo(firstUuid);
+        assertThat(other.getUniqueId()).isEqualTo(secondUuid);
+        assertThat(profile.getPlayerName()).isEqualTo("Herb");
+        assertThat(other.getPlayerName()).isEqualTo("Miner");
+    }
+
     /**
      * Regression coverage for adding levels to a child skill: child skills have no level entry
      * of their own, and the read-then-modify in addLevels crashed on the missing entry before

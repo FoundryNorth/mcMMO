@@ -35,7 +35,7 @@ jobs:
     - name: Java 17 setup
       uses: actions/setup-java@v4
       with:
-        distribution: 'adopt'
+        distribution: 'temurin'
         java-package: jdk
         java-version: '17'
 
@@ -49,4 +49,14 @@ jobs:
 
     # 4. Build via Maven 
     - name: Build via Maven
-      run: mvn verify -B -Psql-tests --file pom.xml -DdisableXmlReport=true
+      run: mvn verify -B -Psql-tests --file pom.xml
+
+    - name: Verify packaged FoundryNorth command and tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        jar tf target/mcMMO.jar | grep -Fx 'com/gmail/nossr50/commands/admin/MmoswapCommand.class'
+        unzip -p target/mcMMO.jar plugin.yml | tr -d '\r' | grep -Fx '    mmoswap:'
+        unzip -p target/mcMMO.jar plugin.yml | tr -d '\r' | grep -Fx '    mcmmo.commands.mmoswap:'
+        javap -classpath target/mcMMO.jar -p -c com.gmail.nossr50.util.commands.CommandRegistrationManager | grep -F 'String mmoswap'
+        test -s target/surefire-reports/TEST-com.gmail.nossr50.commands.admin.MmoswapCommandTest.xml

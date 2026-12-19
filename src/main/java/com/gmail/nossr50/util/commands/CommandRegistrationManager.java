@@ -10,6 +10,7 @@ import com.gmail.nossr50.commands.McrefreshCommand;
 import com.gmail.nossr50.commands.McscoreboardCommand;
 import com.gmail.nossr50.commands.XprateCommand;
 import com.gmail.nossr50.commands.admin.McmmoReloadLocaleCommand;
+import com.gmail.nossr50.commands.admin.MmoswapCommand;
 import com.gmail.nossr50.commands.admin.PlayerDebugCommand;
 import com.gmail.nossr50.commands.chat.McChatSpy;
 import com.gmail.nossr50.commands.database.McpurgeCommand;
@@ -248,6 +249,10 @@ public final class CommandRegistrationManager {
                     McTopCommand::new),
 
             // Admin commands
+            spec("mmoswap", "mcmmo.commands.mmoswap", () -> List.of(
+                    LocaleLoader.getString("Commands.Usage.3", "mmoswap",
+                            "<player|uuid>", "<player|uuid>", "confirm")),
+                    MmoswapCommand::new),
             spec("mcmmoreloadlocale", () -> "Reloads locale", // TODO: Localize
                     "mcmmo.commands.reloadlocale", () -> List.of(
                             LocaleLoader.getString("Commands.Usage.0", "mcmmoreloadlocale")),

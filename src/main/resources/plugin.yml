@@ -75,6 +75,9 @@ commands:
     mmoedit:
         description: Edit the mcMMO skill values for a user
         permission: mcmmo.commands.mmoedit
+    mmoswap:
+        description: Swap the skill levels and XP of two offline players
+        permission: mcmmo.commands.mmoswap
     ptp:
         description: Teleport to a party member
         permission: mcmmo.commands.ptp
@@ -940,6 +943,7 @@ permissions:
             mcmmo.commands.mcremove: true
             mcmmo.commands.mmoedit: true
             mcmmo.commands.mmoedit.others: true
+            mcmmo.commands.mmoswap: true
             mcmmo.commands.mmoshowdb: true
             mcmmo.commands.ptp.world.all: true
             mcmmo.commands.reloadlocale: true
@@ -1138,6 +1142,9 @@ permissions:
         description: Allows access to the mmoedit command
     mcmmo.commands.mmoedit.others:
         description: Allows access to the mmoedit command for other players
+    mcmmo.commands.mmoswap:
+        description: Allows swapping skill levels and XP between two offline players
+        default: op
     mcmmo.commands.mmoshowdb:
         description: Allows access to the mmoshowdb command
     mcmmo.commands.mhd:

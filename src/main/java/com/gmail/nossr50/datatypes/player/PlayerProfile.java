@@ -319,6 +319,31 @@ public class PlayerProfile {
         return skillsXp.get(skill);
     }
 
+    /**
+     * Exchanges stored skill levels and fractional XP with another profile. Identity, HUD
+     * preferences, and cooldowns stay with their original accounts.
+     * Only use this for offline profiles that will be saved together.
+     *
+     * @param other the other offline profile
+     */
+    public void swapSkillProgressWith(@NotNull PlayerProfile other) {
+        final Map<PrimarySkillType, Integer> previousSkills = new EnumMap<>(skills);
+        final Map<PrimarySkillType, Float> previousXp = new EnumMap<>(skillsXp);
+
+        skills.clear();
+        skills.putAll(other.skills);
+        skillsXp.clear();
+        skillsXp.putAll(other.skillsXp);
+
+        other.skills.clear();
+        other.skills.putAll(previousSkills);
+        other.skillsXp.clear();
+        other.skillsXp.putAll(previousXp);
+
+        markProfileDirty();
+        other.markProfileDirty();
+    }
+
     public int getSkillXpLevel(PrimarySkillType skill) {
         if (SkillTools.isChildSkill(skill)) {
             return 0;
