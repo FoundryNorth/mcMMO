@@ -4,6 +4,7 @@
 name: Compile and test
 
 on:
+  workflow_dispatch: {}
   # We run our tests whenever the pom or a source file was touched.
   # There is no need to run Maven when only the changelog was touched.
   # We may also want to re-run this workflow when the workflow file itself
@@ -21,6 +22,9 @@ on:
     - 'src/**'
     - 'pom.xml'
 
+permissions:
+  contents: read
+
 jobs:
   compile:
     name: Maven compiler
@@ -31,7 +35,7 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    # 2. Setup Java 17 JDK (Adopt)
+    # 2. Setup Java 17 JDK (Temurin)
     - name: Java 17 setup
       uses: actions/setup-java@v4
       with:
